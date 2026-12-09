@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     tools {
-        nodejs 'NodeJS22'
+        nodejs 'NodeJS 24.x'
     }
 
     options {
@@ -55,3 +55,4 @@ pipeline {
         }
     }
 }
+
