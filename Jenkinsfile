@@ -28,8 +28,7 @@ pipeline {
 
         stage('Build Application') {
             steps {
-                sh 'chmod +x node_modules/.bin/vite node_modules/vite/bin/vite.js'
-                sh 'npm run build'
+                sh 'node node_modules/vite/bin/vite.js build'
             }
         }
 
