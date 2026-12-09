@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -10,7 +11,6 @@ pipeline {
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 checkout scm
@@ -28,6 +28,7 @@ pipeline {
 
         stage('Build Application') {
             steps {
+                sh 'chmod +x node_modules/.bin/vite node_modules/vite/bin/vite.js'
                 sh 'npm run build'
             }
         }
@@ -49,10 +50,8 @@ pipeline {
         success {
             echo 'Online Library CI pipeline completed successfully!'
         }
-
         failure {
             echo 'Pipeline failed. Check the console output.'
         }
     }
 }
-
