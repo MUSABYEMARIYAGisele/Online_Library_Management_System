@@ -82,7 +82,7 @@ app.get('*', (_req, res) => {
 });
 
 // Start server
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(`OpenShelf is running at http://localhost:${PORT}`);
