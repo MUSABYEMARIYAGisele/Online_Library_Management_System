@@ -43,6 +43,25 @@ pipeline {
                 sh 'docker build -t online-library:${BUILD_NUMBER} -t online-library:latest .'
             }
         }
+
+
+        stage('Deploy Application on Docker') {
+            steps {
+                sh '''
+                    docker stop online-library-container || true
+                    docker rm online-library-container || true
+
+                    docker run -d \
+                        --name online-library-container \
+                        -p 3001:3000 \
+                        --restart unless-stopped \
+                        online-library:latest
+                '''
+
+                echo 'Online Library deployed successfully in Docker!'
+            }
+        }
+
     }
 
     post {
